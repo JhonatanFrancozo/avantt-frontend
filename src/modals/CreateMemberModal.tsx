@@ -121,7 +121,7 @@ export default function CreateMemberModal({ projects, onClose, onSave }: Props) 
             <ColorPicker colors={MEMBER_COLORS} value={color} onChange={setColor} />
           </Field>
           <div className="rounded-lg border border-blue/20 bg-blue-light p-3 text-xs leading-5 text-blue">
-            O desenvolvedor receberá um convite por e-mail para definir a própria senha.
+            Após o cadastro, o desenvolvedor receberá um link para definir a senha e o código de acesso da organização por e-mail.
           </div>
         </div>
 

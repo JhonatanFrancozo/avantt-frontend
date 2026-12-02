@@ -91,7 +91,7 @@ export const siteCopy = {
     loginTitle: 'Que bom ter você de volta.',
     loginDescription: 'Entre para acompanhar projetos, tarefas e a sua equipe.',
     signupTitle: 'Comece a avançar hoje.',
-    signupDescription: 'Crie uma organização como gestor ou entre como desenvolvedor com um convite.',
+    signupDescription: 'Crie sua organização como gestor. Desenvolvedores são cadastrados pelo gestor.',
     name: 'Nome completo',
     email: 'E-mail profissional',
     password: 'Senha',

@@ -36,7 +36,6 @@ export default function AuthPage({
 }: Props) {
   const [mode, setMode] = useState<AuthMode>(initialMode)
   const [name, setName] = useState('')
-  const [signupType, setSignupType] = useState<'organization' | 'developer'>('organization')
   const [company, setCompany] = useState('')
   const [cnpj, setCnpj] = useState('')
   const [email, setEmail] = useState('')
@@ -78,7 +77,7 @@ export default function AuthPage({
         nextErrors.name = copy.auth.errors.name
       }
 
-      if (signupType === 'organization' && company.trim().length < 2) {
+      if (company.trim().length < 2) {
         nextErrors.company = copy.auth.errors.company
       }
 
@@ -100,12 +99,12 @@ export default function AuthPage({
         isLogin
           ? { email: email.trim().toLowerCase(), password, remember }
           : {
-              accountType: signupType,
+              accountType: 'organization',
               name: name.trim(),
               email: email.trim().toLowerCase(),
               password,
-              organizationName: signupType === 'organization' ? company.trim() : undefined,
-              cnpj: signupType === 'organization' ? cnpj.trim() : undefined,
+              organizationName: company.trim(),
+              cnpj: cnpj.trim(),
             }
       )
     } catch (error) {
@@ -358,34 +357,8 @@ export default function AuthPage({
               </div>
 
               <form className="space-y-5" onSubmit={submit}>
-                <div className="grid grid-cols-2 gap-2 rounded-xl border border-border bg-bg p-1.5">
-                  <BtnPrimary
-                    variant={signupType === 'organization' ? 'primary' : 'ghost'}
-                    onClick={() => {
-                      setSignupType('organization')
-                      setErrors({})
-                    }}
-                    fullWidth
-                  >
-                    Cadastrar empresa
-                  </BtnPrimary>
-
-                  <BtnPrimary
-                    variant={signupType === 'developer' ? 'primary' : 'ghost'}
-                    onClick={() => {
-                      setSignupType('developer')
-                      setErrors({})
-                    }}
-                    fullWidth
-                  >
-                    Sou desenvolvedor
-                  </BtnPrimary>
-                </div>
-
                 <p className="text-xs leading-5 text-text-muted">
-                  {signupType === 'organization'
-                    ? 'Você criará a organização e receberá automaticamente o perfil de gestor.'
-                    : 'Crie sua conta agora. Você poderá vincular uma organização por convite depois.'}
+                  Você criará a organização e receberá automaticamente o perfil de gestor.
                 </p>
 
                 <div className="grid gap-5 sm:grid-cols-2">
@@ -401,32 +374,28 @@ export default function AuthPage({
                     />
                   </Field>
 
-                  {signupType === 'organization' && (
-                    <Field label={copy.auth.company} required error={errors.company}>
-                      <Inp
-                        id="signup-company"
-                        name="company"
-                        value={company}
-                        onChange={setCompany}
-                        placeholder={copy.auth.companyPlaceholder}
-                        autoComplete="organization"
-                        required
-                      />
-                    </Field>
-                  )}
-                </div>
-
-                {signupType === 'organization' && (
-                  <Field label="CNPJ">
+                  <Field label={copy.auth.company} required error={errors.company}>
                     <Inp
-                      id="signup-cnpj"
-                      name="cnpj"
-                      value={cnpj}
-                      onChange={(value) => setCnpj(formatCnpj(value))}
-                      placeholder="00.000.000/0000-00"
+                      id="signup-company"
+                      name="company"
+                      value={company}
+                      onChange={setCompany}
+                      placeholder={copy.auth.companyPlaceholder}
+                      autoComplete="organization"
+                      required
                     />
                   </Field>
-                )}
+                </div>
+
+                <Field label="CNPJ">
+                  <Inp
+                    id="signup-cnpj"
+                    name="cnpj"
+                    value={cnpj}
+                    onChange={(value) => setCnpj(formatCnpj(value))}
+                    placeholder="00.000.000/0000-00"
+                  />
+                </Field>
 
                 <Field label={copy.auth.email} required error={errors.email}>
                   <Inp
