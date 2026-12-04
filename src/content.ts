@@ -21,7 +21,6 @@ export const siteCopy = {
     title: 'Transforme complexidade em entregas previsíveis.',
     description: 'Centralize projetos, sprints, tarefas e pessoas em um só lugar. Tenha clareza para priorizar, capacidade para planejar e dados para decidir.',
     primary: 'Criar conta grátis',
-    secondary: 'Explorar demonstração',
     trust: 'Comece em minutos. Sem cartão de crédito.',
   },
   preview: {
@@ -79,7 +78,6 @@ export const siteCopy = {
     title: 'Leve mais clareza para cada entrega.',
     description: 'Organize o trabalho da sua equipe e transforme dados em decisões melhores.',
     primary: 'Começar agora',
-    secondary: 'Ver demonstração',
   },
   footer: {
     description: 'Clareza para planejar. Ritmo para entregar.',

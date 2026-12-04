@@ -9,7 +9,6 @@ interface Props {
   onToggleTheme: () => void
   onLogin: () => void
   onSignup: () => void
-  onDemo: () => void
 }
 
 function scrollTo(id: string) {
@@ -94,7 +93,7 @@ function DashboardPreview() {
   )
 }
 
-export default function MarketingPage({ dark, onToggleTheme, onLogin, onSignup, onDemo }: Props) {
+export default function MarketingPage({ dark, onToggleTheme, onLogin, onSignup }: Props) {
   return (
     <div className="min-h-screen overflow-hidden bg-bg text-text-primary">
       <header className="fixed inset-x-0 top-0 z-50 border-b border-border/70 bg-bg/90 backdrop-blur-xl">
@@ -131,7 +130,6 @@ export default function MarketingPage({ dark, onToggleTheme, onLogin, onSignup, 
             </p>
             <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <BtnPrimary onClick={onSignup}>{copy.hero.primary}<ProductIcon name="arrow" /></BtnPrimary>
-              <BtnPrimary variant="secondary" onClick={onDemo}>{copy.hero.secondary}</BtnPrimary>
             </div>
             <p className="mt-4 text-xs text-text-muted">{copy.hero.trust}</p>
           </div>
@@ -230,7 +228,6 @@ export default function MarketingPage({ dark, onToggleTheme, onLogin, onSignup, 
               <p className="mx-auto mt-5 max-w-xl text-text-on-dark-muted">{copy.cta.description}</p>
               <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                 <BtnPrimary onClick={onSignup}>{copy.cta.primary}<ProductIcon name="arrow" /></BtnPrimary>
-                <BtnPrimary variant="secondary" onClick={onDemo}>{copy.cta.secondary}</BtnPrimary>
               </div>
             </div>
           </div>

@@ -367,10 +367,6 @@ export default function App() {
       onToggleTheme={toggle}
       onLogin={() => openAuth('login')}
       onSignup={() => openAuth('signup')}
-      onDemo={() => {
-        setSession(null)
-        setView('dashboard')
-      }}
     />
   )
 }
