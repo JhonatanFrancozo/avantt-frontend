@@ -18,8 +18,17 @@ export function shouldUseMock() {
   return IS_MOCK || isDemoMode()
 }
 
+const configuredApiBaseUrl = (import.meta.env.VITE_API_URL ?? '')
+  .trim()
+  .replace(/\/+$/, '')
+const apiBaseUrl = configuredApiBaseUrl
+  ? /\/api$/i.test(configuredApiBaseUrl)
+    ? configuredApiBaseUrl
+    : `${configuredApiBaseUrl}/api`
+  : '/api'
+
 export const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL ?? '/api',
+  baseURL: apiBaseUrl,
   headers: { 'Content-Type': 'application/json' },
 })
 

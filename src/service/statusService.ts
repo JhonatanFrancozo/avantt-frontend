@@ -7,7 +7,7 @@ export interface Status {
 }
 
 export async function listarStatus(): Promise<Status[]> {
-  const response = await api.get<Status[]>('/api/status');
+  const response = await api.get<Status[]>('/status');
 
   return response.data;
 }
